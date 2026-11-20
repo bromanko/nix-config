@@ -78,6 +78,16 @@ INSTALL_BOOTLOADER=1 scripts/hetzner/apply-host-config.sh <server-ip> sleeper-se
 scripts/hetzner/apply-host-config.sh <server-ip> sleeper-service
 ```
 
+### Join the tailnet
+
+The host config enables Tailscale but does not join a tailnet. After the first
+apply, join it once and approve the login URL it prints:
+
+```sh
+ssh root@<server-ip> 'tailscale up'
+ssh root@sleeper-service true   # confirm SSH works over the tailnet
+```
+
 ## 5) Configure offsite object-storage backups
 
 Create backup upload environment file on the host:

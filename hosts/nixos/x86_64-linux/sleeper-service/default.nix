@@ -214,6 +214,8 @@
 
   modules = {
     nix.system.enable = "default";
+    # Joining the tailnet is a one-time manual `tailscale up` on the host.
+    tailscale.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
