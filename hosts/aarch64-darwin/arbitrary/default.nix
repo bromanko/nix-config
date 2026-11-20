@@ -254,6 +254,7 @@ with lib.my;
         "linear"
         "lunar"
         "signal"
+        "usenapp"
         "utm"
         "crystalfetch"
         "calibre"
