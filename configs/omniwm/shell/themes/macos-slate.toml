@@ -1,0 +1,11 @@
+# Approximate the native menu bar over the current wallpaper.
+# Unspecified palette roles retain OmniWM's native colors.
+[light]
+background = "#0F1217"
+
+[dark]
+background = "#0F1217"
+
+[workspaceBar]
+barFill = "background"
+barBorder = "background/0"
