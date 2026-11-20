@@ -81,6 +81,13 @@ with lib.my;
         };
       };
       openssh.enable = true;
+      # Prompt-free Secure Enclave key for coding agents. The key lives in
+      # Secretive on this machine only; recreate it and update publicKey after
+      # a reinstall.
+      agentSsh = {
+        enable = true;
+        publicKey = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCrUHneTXrGuNs57sO31uNPCXLQXLU8gPEC6OKyu52CUSX8JflmnS72bJB12C2MRgd6AsRZCkY905rJHphHkwnY= agent@arbitrary";
+      };
       fish = {
         enable = true;
         extraPaths = [
