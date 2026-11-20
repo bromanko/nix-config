@@ -7,6 +7,12 @@
   ...
 }:
 
+let
+  # SSH is reachable only over the tailnet; 80 and 443 stay public. A freshly
+  # provisioned server has not joined the tailnet yet, so set this to false
+  # until `tailscale up` has been run on it, or the first apply locks you out.
+  sshTailscaleOnly = true;
+in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
@@ -52,6 +58,8 @@
 
   services.openssh = {
     enable = true;
+    # Opens port 22 on every interface when true.
+    openFirewall = !sshTailscaleOnly;
     settings = {
       PasswordAuthentication = false;
       PermitRootLogin = "prohibit-password";
@@ -65,11 +73,13 @@
 
   programs.fish.enable = true;
 
-  networking.firewall.allowedTCPPorts = [
-    22
-    80
-    443
-  ];
+  networking.firewall = {
+    allowedTCPPorts = [
+      80
+      443
+    ];
+    interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+  };
 
   # Caddy terminates TLS and forwards requests to hosted personal services.
   services.caddy = {

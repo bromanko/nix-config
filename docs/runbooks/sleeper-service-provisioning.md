@@ -88,6 +88,17 @@ ssh root@<server-ip> 'tailscale up'
 ssh root@sleeper-service true   # confirm SSH works over the tailnet
 ```
 
+### SSH is tailnet-only
+
+`sshTailscaleOnly = true` in the host config closes port 22 on the public
+interface, so every later `ssh`, apply, and deploy has to use the tailnet name
+(`sleeper-service`) in place of `<server-ip>`. If Tailscale breaks on the host,
+recover through the Hetzner web console.
+
+When provisioning a new server, set `sshTailscaleOnly = false` for the first
+apply, join the tailnet as above, then set it back to `true` and apply again
+over the tailnet.
+
 ## 5) Configure offsite object-storage backups
 
 Create backup upload environment file on the host:
@@ -150,11 +161,11 @@ lives in `~/Code/feedbin-mcp`. After applying the host configuration:
 
 ```sh
 cd ~/Code/feedbin-mcp
-DEPLOY_HOSTNAME=5.78.44.117 ./deploy root@sleeper-service
+./deploy root@sleeper-service
 ```
 
-The address override avoids requiring DNS for the SSH alias. It uses the
-1Password SSH agent configured in the user's SSH config. The deploy script
+SSH reaches the host by its tailnet name. It uses the 1Password SSH agent
+configured in the user's SSH config. The deploy script
 creates the encryption key on the server; no Feedbin password is placed in
 Nix or shell configuration. Connect in ChatGPT using OAuth and complete the
 Feedbin login for `hello@bromanko.com`.
