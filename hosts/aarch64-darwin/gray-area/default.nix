@@ -5,9 +5,11 @@ let
   brewPath = "${brewPrefix}/bin";
 in
 {
-  # Only allow SSH via the Gray Area key in the 1Password SSH agent.
+  # Only allow SSH via the Gray Area key in the 1Password SSH agent, plus the
+  # prompt-free key coding agents on arbitrary use (modules.shell.agentSsh).
   authorizedKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhMuyTBj/2cYLaBjtdi5nZHwm281C51LogGRhG8A7mt Gray Area"
+    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCrUHneTXrGuNs57sO31uNPCXLQXLU8gPEC6OKyu52CUSX8JflmnS72bJB12C2MRgd6AsRZCkY905rJHphHkwnY= agent@arbitrary"
   ];
 
   # Keep this machine reachable over Tailscale for SSH.
