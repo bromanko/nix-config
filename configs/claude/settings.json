@@ -24,7 +24,12 @@
   "outputStyle": "Concise",
   "sandbox": {
     "enabled": true,
-    "autoAllowBashIfSandboxed": false
+    "autoAllowBashIfSandboxed": false,
+    "network": {
+      "allowUnixSockets": [
+        "~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+      ]
+    }
   },
   "alwaysThinkingEnabled": true,
   "tui": "fullscreen",
