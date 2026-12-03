@@ -69,7 +69,7 @@ in
       # reverse-tunnel socket, but it does not set SSH_CONNECTION. Do not use
       # SSH_CONNECTION as the proxy for "remote session" detection; instead,
       # replace only missing/broken sockets and macOS' stock launchd agent.
-      programs.zsh.initExtra =
+      programs.zsh.initContent =
         mkIf (config.modules.shell.zsh.enable && pkgs.stdenv.hostPlatform.isDarwin)
           ''
             if [[ -S "${sshSocketPath}" ]]; then

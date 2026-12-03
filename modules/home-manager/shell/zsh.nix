@@ -75,7 +75,7 @@ in
           }
         ];
 
-        initExtra = ''
+        initContent = ''
           ${concatStrings (
             map (path: ''
               path+="${path}"
