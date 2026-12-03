@@ -264,7 +264,7 @@ in
       # git/jj can fetch without needing to trust the proxy CA.
       # API calls (api.github.com) still go through the proxy for
       # {{GITHUB_TOKEN}} injection.
-      git.extraConfig.http."https://github.com".proxy = "";
+      git.settings.http."https://github.com".proxy = "";
     };
   };
 

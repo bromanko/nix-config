@@ -21,13 +21,7 @@ in
         file.".doom.d".source = ../../../configs/emacs/doom.d;
 
         packages = with pkgs; [
-          (aspellWithDicts (
-            dicts: with dicts; [
-              en
-              en-computers
-              en-science
-            ]
-          ))
+          (aspellWithDicts (dicts: [ dicts.en ]))
           cmake
           html-tidy
           coreutils
