@@ -103,6 +103,18 @@ in
 
     services.caddy.virtualHosts = lib.optionalAttrs (cfg.domain != null) {
       "${cfg.domain}".extraConfig = ''
+        # The installed ChatGPT plugin uses the site root as its MCP endpoint.
+        @mcpRoot {
+          path /
+          method POST DELETE
+        }
+        @mcpStream {
+          path /
+          method GET
+          header Accept *text/event-stream*
+        }
+        rewrite @mcpRoot /mcp
+        rewrite @mcpStream /mcp
         reverse_proxy 127.0.0.1:${toString cfg.port}
       '';
     };
