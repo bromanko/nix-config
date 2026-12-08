@@ -72,6 +72,9 @@
   # Finder - Show hidden files.
   system.defaults.finder.AppleShowAllFiles = true;
 
+  # Open and Save dialogs - Show hidden files.
+  system.defaults.NSGlobalDomain.AppleShowAllFiles = true;
+
   # Finder - Show filename extensions.
   system.defaults.NSGlobalDomain.AppleShowAllExtensions = true;
 
