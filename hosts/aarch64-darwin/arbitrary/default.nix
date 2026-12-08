@@ -55,6 +55,23 @@ in
 with lib;
 with lib.my;
 {
+  # Keep personal MagicDNS available while WARP handles the Mac's default DNS.
+  environment.etc."resolver/taila4c455.ts.net" = {
+    text = "nameserver 100.100.100.100\n";
+    # Adopt the identical resolver file installed during the local test.
+    knownSha256Hashes = [ "18a545f27f03e6b5fc7ad0ab9ae6a8ca321a1740cee35253fdb238ec916219be" ];
+  };
+
+  # Manage only the search suffix; WARP and DHCP supply the DNS servers.
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    networkServices=$(/usr/sbin/networksetup -listallnetworkservices)
+    for service in "Wi-Fi" "USB 10/100/1G/2.5G/5G LAN"; do
+      if /usr/bin/grep -Fxq "$service" <<< "$networkServices"; then
+        /usr/sbin/networksetup -setsearchdomains "$service" taila4c455.ts.net
+      fi
+    done
+  '';
+
   # Only allow SSH via 1Password key
   authorizedKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzLxgUGkWXC/Hkvuxv4rsJfFYrYq1S16DouIXRXD2Ia 1Password"
@@ -233,10 +250,15 @@ with lib.my;
           name = "entireio/tap";
           trusted = true;
         }
+        {
+          name = "zigaowang/tap";
+          trusted = true;
+        }
       ];
       casks = [
         "anki"
         "badgeify"
+        "cloudflare-warp"
         "deskflow"
         "discord"
         "entireio/tap/entire"
@@ -264,6 +286,7 @@ with lib.my;
         "sony-ps-remote-play"
         "tailscale-app"
         "copilot-money"
+        "zigaowang/tap/zigzag"
       ];
       masApps = {
         Keynote = 409183694;
@@ -288,6 +311,7 @@ with lib.my;
     home = {
       packages =
         (with pkgs; [
+          llm-agents.antigravity-cli
           slack
           tailscale
           my.bartender-golden-gate
