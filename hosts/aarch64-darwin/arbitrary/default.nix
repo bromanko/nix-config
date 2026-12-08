@@ -12,9 +12,7 @@ let
   secretspecStateDir = "${config.hm.home.homeDirectory}/.local/state/secretspec";
   secretspecCacheIdentity = "${secretspecStateDir}/cache-identity";
 
-  github1PasswordPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzLxgUGkWXC/Hkvuxv4rsJfFYrYq1S16DouIXRXD2Ia";
   grayAreaPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhMuyTBj/2cYLaBjtdi5nZHwm281C51LogGRhG8A7mt";
-  github1PasswordIdentityFile = "~/.ssh/github-1password.pub";
   grayAreaIdentityFile = "~/.ssh/gray-area.pub";
   onePasswordSshAgent = ''"${config.modules.shell."1password".sshSocketPath}"'';
 
@@ -24,7 +22,6 @@ let
     IdentitiesOnly = true;
   };
 
-  github1PasswordIdentity = onePasswordIdentity github1PasswordIdentityFile;
   grayAreaIdentity = onePasswordIdentity grayAreaIdentityFile;
 
   grayAreaSsh = pkgs.writeShellScriptBin "gray-area" ''
@@ -308,25 +305,18 @@ with lib.my;
           rexCli
         ];
 
-      file = {
-        ".ssh/github-1password.pub".text = "${github1PasswordPublicKey}\n";
-        ".ssh/gray-area.pub".text = "${grayAreaPublicKey}\n";
-      };
+      file.".ssh/gray-area.pub".text = "${grayAreaPublicKey}\n";
     };
 
     programs.jujutsu.settings.ui.editor = "nvim";
     programs.ssh.settings = {
-      github = github1PasswordIdentity // {
-        header = "Host github.com";
-        HostName = "github.com";
-        User = "git";
-      };
+      "github.com".IdentityAgent = [ onePasswordSshAgent ];
 
       gray-area = grayAreaIdentity // {
         User = config.user.name;
       };
 
-      hetzner = github1PasswordIdentity // {
+      hetzner = onePasswordIdentity "~/.ssh/github-bromanko.pub" // {
         header = "Host hetzner sleeper-service";
       };
     };

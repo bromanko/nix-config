@@ -108,11 +108,7 @@ in
         '');
 
         settings = {
-          "*" = {
-            ForwardAgent = true;
-            ControlMaster = "auto";
-            ControlPersist = "1800";
-          };
+          "*".ForwardAgent = true;
           "github.com" = {
             HostName = "github.com";
             User = "git";
