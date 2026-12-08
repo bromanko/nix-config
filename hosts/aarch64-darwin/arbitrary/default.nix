@@ -1,5 +1,6 @@
 {
   config,
+  options,
   pkgs,
   lib,
   inputs,
@@ -81,6 +82,13 @@ with lib.my;
     nix = {
       system.enable = "determinate";
       dev.enable = true;
+      caches = {
+        extraSubstituters =
+          options.modules.nix.caches.extraSubstituters.default + " https://workshop-nix-cache.umlab.dev";
+        extraTrustedPublicKeys =
+          options.modules.nix.caches.extraTrustedPublicKeys.default
+          + " um-workshop-darwin-1:LhNv6Bdx02AadmongOxt8yCaxAU4mgQlJMjhiOXaVTY=";
+      };
     };
     homeage = {
       enable = true;
@@ -257,6 +265,7 @@ with lib.my;
       ];
       casks = [
         "anki"
+        "antigravity"
         "badgeify"
         "cloudflare-warp"
         "deskflow"
