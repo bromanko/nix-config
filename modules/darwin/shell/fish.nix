@@ -17,6 +17,9 @@ in
   config = mkIf cfg.enable {
     programs.fish = {
       enable = true;
+      # Translate startup scripts at build time so Fish doesn't re-import
+      # inherited names like CLOUDSDK_VMWARE_NODE-TYPE at shell startup.
+      useBabelfish = true;
     };
 
     environment = {
