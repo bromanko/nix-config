@@ -169,7 +169,7 @@ in
 
       # Match the Claude Code version installed from llm-agents.nix so
       # Anthropic OAuth requests pass the expected user-agent check.
-      providers.anthropic.headers."user-agent" = "claude-cli/2.1.280";
+      providers.anthropic.headers."user-agent" = "claude-cli/${pkgs.llm-agents.claude-code.version}";
       providers.anthropic.models = [
         {
           id = "claude-fable-5-1";
