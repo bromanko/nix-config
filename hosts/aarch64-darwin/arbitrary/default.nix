@@ -84,10 +84,13 @@ with lib.my;
       dev.enable = true;
       caches = {
         extraSubstituters =
-          options.modules.nix.caches.extraSubstituters.default + " https://workshop-nix-cache.umlab.dev";
+          options.modules.nix.caches.extraSubstituters.default
+          + " https://workshop-nix-cache.umlab.dev"
+          + " https://codex-cli.cachix.org";
         extraTrustedPublicKeys =
           options.modules.nix.caches.extraTrustedPublicKeys.default
-          + " um-workshop-darwin-1:LhNv6Bdx02AadmongOxt8yCaxAU4mgQlJMjhiOXaVTY=";
+          + " um-workshop-darwin-1:LhNv6Bdx02AadmongOxt8yCaxAU4mgQlJMjhiOXaVTY="
+          + " codex-cli.cachix.org-1:1Br3H1hHoRYG22n//cGKJOk3cQXgYobUel6O8DgSing=";
       };
     };
     homeage = {
