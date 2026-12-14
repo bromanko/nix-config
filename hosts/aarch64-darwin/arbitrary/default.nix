@@ -254,6 +254,10 @@ with lib.my;
       prefix = brewPrefix;
       taps = [
         {
+          name = "openai/tools";
+          trusted = true;
+        }
+        {
           name = "deskflow/tap";
           trusted = true;
         }
@@ -266,6 +270,7 @@ with lib.my;
           trusted = true;
         }
       ];
+      brews = [ "openai/tools/tart" ];
       casks = [
         "anki"
         "antigravity"
@@ -336,6 +341,7 @@ with lib.my;
           podman
         ])
         ++ [
+          (pkgs.writeShellScriptBin "skydive" (builtins.readFile ../../../scripts/skydive))
           grayAreaSsh
           grayAreaSshAttach
           rexCli

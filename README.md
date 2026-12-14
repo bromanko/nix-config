@@ -30,6 +30,10 @@ For `nixos`:
 nixos-rebuild switch --flake .#nixosConfigurations.dev-vm
 ```
 
+### Skydive (local macOS VM)
+
+See the [Skydive runbook](docs/runbooks/skydive.md) for setup, updates and rollback on `arbitrary`.
+
 ### Hetzner host for Michael (always-on)
 
 A dedicated host config exists at:

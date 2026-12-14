@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+
+guest() {
+  local ip
+  ip=$(tart ip skydive)
+  exec ssh -o HostKeyAlias=skydive "bromanko@$ip" "$@"
+}
+
+case "${1:-help}" in
+  create)
+    tart create --from-ipsw=latest --disk-size=100 skydive
+    tart set skydive --cpu=4 --memory=8192
+    ;;
+  start) exec tart run skydive ;;
+  stop) exec tart stop skydive ;;
+  status) exec tart get skydive ;;
+  ssh) shift; guest "$@" ;;
+  update) guest -t sudo launchctl kickstart system/org.nix-darwin.skydive-update ;;
+  rebuild) guest -t sudo /run/current-system/sw/bin/darwin-rebuild switch --refresh --flake github:bromanko/nix-config/main#skydive ;;
+  *)
+    echo "Usage: skydive {create|start|stop|status|ssh|update|rebuild}" >&2
+    [[ ${1:-help} == help ]]
+    ;;
+esac
