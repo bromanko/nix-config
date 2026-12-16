@@ -12,7 +12,13 @@ case "${1:-help}" in
     tart create --from-ipsw=latest --disk-size=100 skydive
     tart set skydive --cpu=4 --memory=8192
     ;;
-  start) exec tart run skydive ;;
+  start)
+    tart get skydive >/dev/null
+    # Launch the graphical console independently of the terminal session.
+    app="$(brew --prefix tart)/libexec/tart.app"
+    log="$HOME/Library/Logs/skydive.log"
+    exec /usr/bin/open -n --stderr "$log" "$app" --args run skydive
+    ;;
   stop) exec tart stop skydive ;;
   status) exec tart get skydive ;;
   ssh) shift; guest "$@" ;;

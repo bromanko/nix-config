@@ -15,8 +15,10 @@ skydive start
 ```
 
 Creation downloads the latest macOS restore image and sets up 4 vCPUs, 8 GiB
-of memory and a 100 GB virtual disk. Run create only once. Start opens the
-console and stays in the foreground. Use a second terminal for other commands.
+of memory and a 100 GB virtual disk. Run create only once. `skydive start`
+opens the Tart console and returns to the shell. You can close the terminal
+while the VM runs. If the console doesn't appear, check `skydive status`
+and `~/Library/Logs/skydive.log`.
 
 ## In the guest
 
