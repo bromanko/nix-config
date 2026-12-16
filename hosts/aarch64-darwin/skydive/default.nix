@@ -5,6 +5,10 @@
     nix.system.enable = "determinate";
     openssh.enable = true;
     shell = {
+      agentSsh = {
+        enable = true;
+        publicKey = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBP1Y0HZrO1tg9QmJ8F7i1cHHYn0MLmZ+k/e5rqgHV2ZeKzLT9tap/HZO8areCQVJiNeI7iutY3BYNAn5vmsIYdIB23xfIxbhAmc/59KgqjgxGw62gkyBIiegqz1wcTC1Ag== agent-ssh@secretive.skydive.local";
+      };
       fish = {
         enable = true;
         extraPaths = [ "/opt/homebrew/bin" ];
