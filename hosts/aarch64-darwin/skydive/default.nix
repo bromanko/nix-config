@@ -1,6 +1,8 @@
 { inputs, lib, ... }:
 
 {
+  hm.programs.ssh.enable = true;
+  hm.programs.ssh.enableDefaultConfig = false;
   modules = {
     nix.system.enable = "determinate";
     openssh.enable = true;
