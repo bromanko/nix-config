@@ -13,6 +13,20 @@ let
   secretspecStateDir = "${config.hm.home.homeDirectory}/.local/state/secretspec";
   secretspecCacheIdentity = "${secretspecStateDir}/cache-identity";
 
+  cornixInfo = pkgs.writeText "cornix-info.plist" (
+    lib.generators.toPlist { escape = true; } {
+      CFBundleIdentifier = "org.nixos.cornix-reconnect";
+      CFBundleName = "Cornix Reconnect";
+      NSBluetoothAlwaysUsageDescription = "Reconnect your Cornix keyboard when the display wakes.";
+    }
+  );
+  cornixReconnect = pkgs.runCommandCC "cornix-reconnect" { } ''
+    mkdir -p "$out/bin"
+    $CC -fobjc-arc -O2 -Wall -framework AppKit -framework CoreBluetooth \
+      -Wl,-sectcreate,__TEXT,__info_plist,${cornixInfo} \
+      ${./cornix-reconnect.m} -o "$out/bin/cornix-reconnect"
+  '';
+
   grayAreaPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhMuyTBj/2cYLaBjtdi5nZHwm281C51LogGRhG8A7mt";
   grayAreaIdentityFile = "~/.ssh/gray-area.pub";
   onePasswordSshAgent = ''"${config.modules.shell."1password".sshSocketPath}"'';
@@ -56,6 +70,13 @@ in
 with lib;
 with lib.my;
 {
+  launchd.user.agents.cornix-reconnect.serviceConfig = {
+    ProgramArguments = [ "${cornixReconnect}/bin/cornix-reconnect" ];
+    KeepAlive = true;
+    RunAtLoad = true;
+    StandardErrorPath = "${config.hm.home.homeDirectory}/Library/Logs/cornix-reconnect.log";
+  };
+
   # Keep personal MagicDNS available while WARP handles the Mac's default DNS.
   environment.etc."resolver/taila4c455.ts.net" = {
     text = "nameserver 100.100.100.100\n";
