@@ -1,5 +1,5 @@
--- The full-width bar adds a 4-point edge inset and an 8-point widget gap.
--- This 1-point spacer brings the content inset to 13 points.
+-- With the bar's 4-point inset and 8-point gap, the 26-point Apple button
+-- starts at x=14 and shares the native menu item's x=27 center.
 function render(ctx)
-    return ui.box{ w = 1, h = 1 }
+    return ui.box{ w = 2, h = 1 }
 end

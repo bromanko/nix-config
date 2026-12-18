@@ -168,7 +168,7 @@ animationDuration = 0.2
 autoHide = false
 backgroundBlurRadius = 0
 backgroundEffect = "standardBlur"
-enabled = true
+enabled = false
 heightPercent = 50.0
 monitorMode = "focusedWindow"
 opacity = 1.0
@@ -229,6 +229,7 @@ height = 24.0
 hideEmptyWorkspaces = false
 hideInNativeFullscreen = false
 hoverPreviewsEnabled = true
+inactiveIconOpacity = 1.0
 notchActiveZoneWidth = 180.0
 notchMode = "fillLeftOfNotch"
 notificationBadgeRefreshIntervalSeconds = 5.0
@@ -317,6 +318,11 @@ id = "70E28747-BCC0-4EC2-86DC-A2ECCDE593A0"
 assignToWorkspace = "8"
 bundleId = "com.tinyspeck.slackmacgap"
 id = "59702300-6C95-4F68-AF3F-697338ED0378"
+
+[[appRules]]
+bundleId = "com.apple.Music"
+id = "940C3D87-2363-4647-A136-95EA4D7D2ACF"
+scratchpad = 2
 
 [[hotkeys]]
 binding = "Control+Option+O"
@@ -1153,18 +1159,6 @@ id = "toggleOverview"
 [[hotkeys]]
 binding = "Unassigned"
 id = "toggleSystemStats"
-
-[[hotkeys]]
-binding = "Unassigned"
-id = "toggleShellWidget.hidden-bar"
-
-[[hotkeys]]
-binding = "Unassigned"
-id = "toggleShellWidget.system-stats"
-
-[[hotkeys]]
-binding = "Unassigned"
-id = "toggleShellWidget.workspaces"
 
 [[workspaces]]
 id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0"

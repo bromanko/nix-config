@@ -1,10 +1,14 @@
-# Approximate the native menu bar over the current wallpaper.
+# Opaque slate covers the native app menus behind the workspace bar.
 # Unspecified palette roles retain OmniWM's native colors.
 [light]
-background = "#0F1217"
+background = "#6E6D77"
+foreground = "#FFFFFF"
+secondaryForeground = "#FAFAFC"
 
 [dark]
-background = "#0F1217"
+background = "#6E6D77"
+foreground = "#FFFFFF"
+secondaryForeground = "#FAFAFC"
 
 [workspaceBar]
 barFill = "background"
