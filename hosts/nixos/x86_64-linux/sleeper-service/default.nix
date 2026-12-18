@@ -68,6 +68,7 @@ in
 
   users.users.root.openssh.authorizedKeys.keys = config.authorizedKeys ++ [
     # Prompt-free key coding agents on arbitrary use (modules.shell.agentSsh).
+    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBek0EIm35XrA0SOwZvMaj+QX0zMqS9Fql8HO5FhXBOPHpPrRYmWZgEjsQD0mBjuqZqgbHBkX7ZfLFft/rGWB4Y= hello@bromanko.com"
     "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCrUHneTXrGuNs57sO31uNPCXLQXLU8gPEC6OKyu52CUSX8JflmnS72bJB12C2MRgd6AsRZCkY905rJHphHkwnY= agent@arbitrary"
   ];
 
