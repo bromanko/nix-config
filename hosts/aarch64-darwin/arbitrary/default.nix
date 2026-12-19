@@ -13,6 +13,13 @@ let
   secretspecStateDir = "${config.hm.home.homeDirectory}/.local/state/secretspec";
   secretspecCacheIdentity = "${secretspecStateDir}/cache-identity";
 
+  # Secretive #897 fixes Secure Enclave access while locked. Switch back to
+  # the cask when it ships. This signed CI artifact expires 2027-03-19.
+  secretiveZip = pkgs.fetchurl {
+    url = "https://nightly.link/maxgoedjen/secretive/actions/runs/50463111880/Secretive.zip";
+    hash = "sha256-RxfApQJfaLvhSKESQmGV443I9zim/mALO2F5VQV8f2A=";
+  };
+
   cornixInfo = pkgs.writeText "cornix-info.plist" (
     lib.generators.toPlist { escape = true; } {
       CFBundleIdentifier = "org.nixos.cornix-reconnect";
@@ -70,6 +77,14 @@ in
 with lib;
 with lib.my;
 {
+  # Uninstall normally before brew bundle --zap can trash Secretive's containers.
+  system.activationScripts.homebrew.text =
+    lib.mkIf (config.modules.shell.agentSsh.secretivePackage != null) (lib.mkBefore ''
+      if [ -d "${brewPrefix}/Caskroom/secretive" ]; then
+        /usr/bin/sudo -H -u ${lib.escapeShellArg config.user.name} ${brewPath}/brew uninstall --cask secretive || exit 1
+      fi
+    '');
+
   launchd.user.agents.cornix-reconnect.serviceConfig = {
     ProgramArguments = [ "${cornixReconnect}/bin/cornix-reconnect" ];
     KeepAlive = true;
@@ -132,7 +147,11 @@ with lib.my;
       # a reinstall.
       agentSsh = {
         enable = true;
-        publicKey = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCrUHneTXrGuNs57sO31uNPCXLQXLU8gPEC6OKyu52CUSX8JflmnS72bJB12C2MRgd6AsRZCkY905rJHphHkwnY= agent@arbitrary";
+        secretivePackage = pkgs.runCommand "secretive-nightly-2026-12-19" { } ''
+          mkdir -p "$out/Applications"
+          ${pkgs.unzip}/bin/unzip -q ${secretiveZip} -d "$out/Applications"
+        '';
+        publicKey = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIOYVLVZHlTc5UU9PCOVxnpVooIFtTYuytwn/BmTg56hagDKGhb88YD+nvPTiOrKrF7gN4fnBoU6lBkrphv2tlg= agent@arbitrary";
       };
       fish = {
         enable = true;

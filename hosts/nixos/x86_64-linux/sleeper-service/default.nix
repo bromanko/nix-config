@@ -70,6 +70,7 @@ in
     # Prompt-free key coding agents on arbitrary use (modules.shell.agentSsh).
     "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBek0EIm35XrA0SOwZvMaj+QX0zMqS9Fql8HO5FhXBOPHpPrRYmWZgEjsQD0mBjuqZqgbHBkX7ZfLFft/rGWB4Y= hello@bromanko.com"
     "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCrUHneTXrGuNs57sO31uNPCXLQXLU8gPEC6OKyu52CUSX8JflmnS72bJB12C2MRgd6AsRZCkY905rJHphHkwnY= agent@arbitrary"
+    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIOYVLVZHlTc5UU9PCOVxnpVooIFtTYuytwn/BmTg56hagDKGhb88YD+nvPTiOrKrF7gN4fnBoU6lBkrphv2tlg= agent@arbitrary"
   ];
 
   programs.fish.enable = true;
